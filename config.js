@@ -4,7 +4,7 @@
 
 export default {
   // 구글 Apps Script 웹 앱 주소. 비워 두면 '시험 모드'(구글 시트 없이 미리 써 보기)로 작동합니다.
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby6wqxsFQuOWodGEYYl9nygSKA0b1h-JC0PQlH4oMjKhvdPcTcm281PaJGsg3pkHgrJ/exec',
 
   // ----- 아래는 구글 시트 '설정' 탭이 없을 때 쓰는 기본값 -----
   TITLE: '탐구 수행평가',
