@@ -197,7 +197,7 @@ async function goPhase() {
 let pdfDoc = null, pdfFileName = '';
 function showSource(needSame = false) {
   show('s-source');
-  $('topic').value = A.topic; $('srcType').value = A.source.type; $('srcTitle').value = A.source.title;
+  $('topic').value = A.topic; setSrcType(A.source.type); $('srcTitle').value = A.source.title;
   $('srcAuthor').value = A.source.author; $('srcYear').value = A.source.year;
   $('resumeNote').classList.toggle('hidden', !needSame);
   if (needSame && A.rawInfo) {
@@ -212,11 +212,20 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
 });
 $('rawPaste').addEventListener('input', () => { $('rawCount').textContent = $('rawPaste').value.length.toLocaleString(); });
 
+// 자료 종류: 드롭다운 대신 버튼 (드롭다운 목록이 '다른 창'으로 잡히는 것을 막기 위함)
+let srcTypeValue = '';
+function setSrcType(v) {
+  srcTypeValue = v || '';
+  document.querySelectorAll('#srcType .chip').forEach(c => c.classList.toggle('on', c.dataset.v === srcTypeValue));
+}
+document.querySelectorAll('#srcType .chip').forEach(c => c.onclick = () => { setSrcType(c.dataset.v); $('srcType').classList.remove('bad'); });
 function readSourceFields() {
   A.topic = $('topic').value.trim();
-  A.source = { type: $('srcType').value, title: $('srcTitle').value.trim(), author: $('srcAuthor').value.trim(), year: $('srcYear').value.trim() };
-  if (!A.topic) { $('srcMsg').textContent = '탐구 주제를 먼저 써 주세요.'; return false; }
-  if (!A.source.type) { $('srcMsg').textContent = '자료 종류를 골라 주세요.'; return false; }
+  A.source = { type: srcTypeValue, title: $('srcTitle').value.trim(), author: $('srcAuthor').value.trim(), year: $('srcYear').value.trim() };
+  $('topic').classList.toggle('bad', !A.topic);
+  $('srcType').classList.toggle('bad', !A.source.type);
+  const miss = !A.topic ? '탐구 주제를 먼저 써 주세요.' : !A.source.type ? '자료 종류를 골라 주세요. (위쪽 출처 칸의 버튼)' : '';
+  if (miss) { $('srcMsg').textContent = miss; toast(miss); (!A.topic ? $('topic') : $('srcType')).scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   $('srcMsg').textContent = ''; return true;
 }
 function progress(on, done = 0, total = 1, text = '') {

@@ -34,12 +34,14 @@
 <section id="s-source" class="screen card hidden">
   <h2>1. 원자료 넣기</h2>
   <p id="resumeNote" class="alert hidden"></p>
-  <label>탐구 주제 <input id="topic" autocomplete="off" placeholder="탐구 주제를 한 문장으로 써 주세요"></label>
+  <label>탐구 주제 <span class="req">필수</span> <input id="topic" autocomplete="off" placeholder="탐구 주제를 한 문장으로 써 주세요"></label>
   <fieldset class="src">
     <legend>출처</legend>
     <div class="grid2">
-      <label>자료 종류
-        <select id="srcType"><option value="">고르세요</option><option>논문</option><option>교과서</option><option>책</option><option>기사</option><option>통계자료</option><option>기타</option></select></label>
+      <div class="field full">자료 종류 <span class="req">필수</span>
+        <div id="srcType" class="chips" role="radiogroup">
+          <button type="button" class="chip" data-v="논문">논문</button><button type="button" class="chip" data-v="교과서">교과서</button><button type="button" class="chip" data-v="책">책</button><button type="button" class="chip" data-v="기사">기사</button><button type="button" class="chip" data-v="통계자료">통계 자료</button><button type="button" class="chip" data-v="기타">기타</button>
+        </div></div>
       <label>발행 연도 <input id="srcYear" inputmode="numeric" autocomplete="off" placeholder="예: 2024"></label>
       <label>제목 <input id="srcTitle" autocomplete="off"></label>
       <label>글쓴이·기관 <input id="srcAuthor" autocomplete="off"></label>
@@ -57,19 +59,21 @@
       <div class="row left">
         <label class="inline">시작 쪽 <input id="pFrom" type="number" min="1" value="1"></label>
         <label class="inline">끝 쪽 <input id="pTo" type="number" min="1" value="1"></label>
-        <button id="btnPdfLoad">이 쪽들 불러오기</button>
+        <button id="btnPdfLoad">불러와서 다음 단계로 →</button>
       </div>
       <p class="small" id="pdfLimit"></p>
     </div>
   </div>
   <div id="tab-txt" class="tabbody hidden">
     <input type="file" id="txtFile" accept=".txt,text/plain" class="filein">
+    <p class="small">파일을 고르면 바로 다음 단계(핵심 고르기)로 넘어가요.</p>
   </div>
   <div id="tab-paste" class="tabbody hidden">
     <textarea id="rawPaste" rows="10" placeholder="미리 복사해 둔 자료를 여기에 붙여넣으세요. (이 칸에서만 붙여넣을 수 있어요)"></textarea>
     <p class="small"><span id="rawCount">0</span> / <span id="rawMax"></span>자</p>
-    <button id="btnPasteLoad">불러오기</button>
+    <button id="btnPasteLoad">불러와서 다음 단계로 →</button>
   </div>
+  <p class="small">원자료를 불러오면 다음 단계인 <b>2. 핵심 부분 고르기</b>로 넘어가요.</p>
   <div id="progressBox" class="hidden"><progress id="prog" max="1" value="0"></progress> <span id="progText"></span></div>
   <p id="srcMsg" class="msg"></p>
 </section>

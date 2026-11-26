@@ -110,3 +110,10 @@ details.teacher { margin-top: 16px; }
 #hCrit li.rel { background: #fff3b0; font-weight: 600; }
 @media (max-width: 900px) { .selwrap { grid-template-columns: 1fr; } .grid2 { grid-template-columns: 1fr; } }
 .selwrap .card { max-width: none; }
+.req { font-size: 0.72rem; color: #fff; background: #c53030; padding: 1px 6px; border-radius: 8px; font-weight: 600; vertical-align: middle; }
+.field { font-weight: 600; margin-bottom: 12px; }
+.field.full { grid-column: 1 / -1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; padding: 4px; border-radius: 8px; }
+.chip { background: #e2e8f0; color: #1f2933; padding: 6px 14px; border-radius: 16px; font-weight: 400; }
+.chip.on { background: #2b6cb0; color: #fff; font-weight: 600; }
+.bad { outline: 2px solid #c53030; outline-offset: 2px; }
