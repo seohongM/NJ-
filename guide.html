@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수행평가 안내</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guidepage">
+<header class="topbar"><h1 id="gTitle">수행평가 안내</h1><a class="toplink" href="index.html">수행평가 시작하기 →</a></header>
+<main class="card guide">
+  <p id="gLoad" class="small">불러오는 중...</p>
+
+  <section>
+    <h2>1. 수행평가 문항</h2>
+    <div id="gTask"></div>
+  </section>
+
+  <section>
+    <h2>2. 방향성과 평가 기준</h2>
+    <div id="gDirection"></div>
+    <h3>평가 기준</h3>
+    <ol id="gCriteria"></ol>
+  </section>
+
+  <section>
+    <h2>3. 진행 방식</h2>
+    <ul class="rules">
+      <li>전체 <b id="gPeriods"></b>차시, 차시마다 <b id="gMin"></b>분 동안 진행해요. 정해진 차시 안에만 끝내면 돼요.</li>
+      <li>매 차시 시작할 때 선생님이 칠판에 적어 주는 <b>차시 코드</b>를 넣어요.</li>
+      <li>흐름: <b>원자료 올리기 → 핵심 부분 고르기 → 고른 이유 대화 → 탐구 6단계 대화(이해·연결·근거·비판·적용·성찰)</b></li>
+      <li>AI는 답을 알려 주지 않아요. 질문을 던져서 네가 스스로 탐구하도록 도와줘요. 오른쪽 도움말에서 답을 찾는 방법을 볼 수 있어요.</li>
+      <li>학번을 넣고 시작하면 <b>전체 화면</b>이 되고, 그때부터 다른 창·탭으로 가면 차시마다 <b>1번째는 경고</b>, <b id="gLeave"></b>에는 <b>바로 제출</b>돼요.</li>
+      <li>복사·붙여넣기는 할 수 없어요. 단, <b>원자료 붙여넣기 칸</b>에서만 붙여넣을 수 있어요.</li>
+      <li>차시가 끝나면 자동으로 저장되고, <b>'오늘은 여기까지'</b> 버튼으로 먼저 마칠 수도 있어요.</li>
+      <li>AI와 나눈 대화는 모두 제출돼요. 한 번 제출하면 다시 들어올 수 없어요.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 자료 준비하기</h2>
+    <p>수행평가 중에는 자료를 찾으러 다른 창에 갈 수 없어요. <b>미리 자료를 준비해 오세요.</b> 논문, 교과서, 책처럼 긴 자료도 괜찮아요. 수행평가 첫 단계에서 그중 핵심 부분(최대 <b id="gSel"></b>자)을 직접 골라요.</p>
+    <h3>탐구 주제에 맞는 자료 종류 추천받기</h3>
+    <div class="row left"><input id="gTopic" placeholder="탐구 주제를 써 보세요 (예: 제주의 기온 변화가 감귤 농사에 주는 영향)"><button id="gRec">추천받기</button></div>
+    <div id="gRecOut" class="alert hidden"></div>
+    <h3>자료 종류와 찾는 곳</h3>
+    <table class="tbl">
+      <thead><tr><th>종류</th><th>이런 탐구에 좋아요</th><th>찾는 곳</th></tr></thead>
+      <tbody id="gTypes"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. 준비물 확인</h2>
+    <ul class="check-list">
+      <li>PDF 또는 텍스트(.txt) 파일은 수행평가에 쓸 기기에 미리 저장해 두기 (원자료: 글자 PDF 최대 <span id="gPdf"></span>쪽, 스캔 PDF 최대 <span id="gScan"></span>쪽)</li>
+      <li>웹 페이지 글처럼 붙여넣을 자료는 <b>학번을 넣기 전에 미리 복사</b>해 두기 (들어간 뒤 복사하러 나가면 이탈 경고)</li>
+      <li>자료 제목, 글쓴이(기관), 발행 연도 적어 두기</li>
+      <li>자료 고르기를 다음 차시로 넘길 때 다른 기기를 쓰면, 같은 파일을 다시 올려야 해요</li>
+    </ul>
+  </section>
+
+  <p class="center"><a class="bigbtn" href="index.html">수행평가 시작하기</a></p>
+</main>
+<script type="module" src="guide.js"></script>
+</body>
+</html>

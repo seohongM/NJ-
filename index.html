@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐구 수행평가</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 id="title">탐구 수행평가</h1>
+  <div class="topinfo">
+    <span id="who"></span>
+    <span id="periodInfo" class="pill hidden"></span>
+    <span id="timer" class="pill hidden"></span>
+    <button id="btnEndToday" class="topbtn hidden">오늘은 여기까지</button>
+  </div>
+</header>
+<p id="loadStatus" class="loadstatus">준비하고 있어요. 처음 접속하면 1~2분 걸릴 수 있어요.</p>
+
+<!-- 1. 시작 -->
+<section id="s-login" class="screen card narrow">
+  <h2>시작하기</h2>
+  <p class="hint">시작 전에 <a href="guide.html" target="_blank">안내 페이지</a>를 꼭 읽어 주세요.<br>
+  붙여넣을 자료가 있으면 <b>지금 미리 복사</b>해 두세요. [시작]을 누르면 전체 화면이 되고, 그때부터 다른 창으로 가면 경고·제출돼요.</p>
+  <label>학번 <input id="sid" inputmode="numeric" autocomplete="off" placeholder="예: 10315"></label>
+  <label>이름 <input id="sname" autocomplete="off" placeholder="이름"></label>
+  <label>차시 코드 <input id="pcode" autocomplete="off" placeholder="선생님이 칠판에 적어 준 코드"></label>
+  <button id="btnLogin" disabled>시작</button>
+  <p id="loginMsg" class="msg"></p>
+</section>
+
+<!-- 2. 원자료 넣기 -->
+<section id="s-source" class="screen card hidden">
+  <h2>1. 원자료 넣기</h2>
+  <p id="resumeNote" class="alert hidden"></p>
+  <label>탐구 주제 <input id="topic" autocomplete="off" placeholder="탐구 주제를 한 문장으로 써 주세요"></label>
+  <fieldset class="src">
+    <legend>출처</legend>
+    <div class="grid2">
+      <label>자료 종류
+        <select id="srcType"><option value="">고르세요</option><option>논문</option><option>교과서</option><option>책</option><option>기사</option><option>통계자료</option><option>기타</option></select></label>
+      <label>발행 연도 <input id="srcYear" inputmode="numeric" autocomplete="off" placeholder="예: 2024"></label>
+      <label>제목 <input id="srcTitle" autocomplete="off"></label>
+      <label>글쓴이·기관 <input id="srcAuthor" autocomplete="off"></label>
+    </div>
+  </fieldset>
+  <div class="tabs">
+    <button class="tab on" data-tab="pdf">PDF 올리기</button>
+    <button class="tab" data-tab="txt">텍스트 파일 올리기</button>
+    <button class="tab" data-tab="paste">붙여넣기</button>
+  </div>
+  <div id="tab-pdf" class="tabbody">
+    <input type="file" id="pdfFile" accept="application/pdf,.pdf" class="filein">
+    <div id="pdfInfo" class="hidden">
+      <p id="pdfMeta"></p>
+      <div class="row left">
+        <label class="inline">시작 쪽 <input id="pFrom" type="number" min="1" value="1"></label>
+        <label class="inline">끝 쪽 <input id="pTo" type="number" min="1" value="1"></label>
+        <button id="btnPdfLoad">이 쪽들 불러오기</button>
+      </div>
+      <p class="small" id="pdfLimit"></p>
+    </div>
+  </div>
+  <div id="tab-txt" class="tabbody hidden">
+    <input type="file" id="txtFile" accept=".txt,text/plain" class="filein">
+  </div>
+  <div id="tab-paste" class="tabbody hidden">
+    <textarea id="rawPaste" rows="10" placeholder="미리 복사해 둔 자료를 여기에 붙여넣으세요. (이 칸에서만 붙여넣을 수 있어요)"></textarea>
+    <p class="small"><span id="rawCount">0</span> / <span id="rawMax"></span>자</p>
+    <button id="btnPasteLoad">불러오기</button>
+  </div>
+  <div id="progressBox" class="hidden"><progress id="prog" max="1" value="0"></progress> <span id="progText"></span></div>
+  <p id="srcMsg" class="msg"></p>
+</section>
+
+<!-- 3. 핵심 고르기 -->
+<section id="s-select" class="screen hidden">
+  <div class="selwrap">
+    <div class="card selmain">
+      <h2>2. 핵심 부분 고르기</h2>
+      <p class="hint">탐구에 꼭 필요한 문단에 체크하세요. 문단이 이상하게 나뉘었으면 [고치기]나 [다음과 합치기]를 쓰세요. 고치기는 직접 타이핑만 할 수 있어요.</p>
+      <div class="row left">
+        <label class="check"><input type="checkbox" id="onlySel"> 고른 것만 보기</label>
+        <span class="spacer"></span>
+        <button id="pgPrev" class="secondary">이전</button><span id="pgInfo"></span><button id="pgNext" class="secondary">다음</button>
+      </div>
+      <ol id="selList" class="sellist"></ol>
+    </div>
+    <aside class="card selside">
+      <h3>고른 분량</h3>
+      <p class="bignum"><span id="selChars">0</span> / <span id="selMax"></span>자</p>
+      <p class="small" id="selInfo"></p>
+      <label>표·그래프 요약 <span class="small">(직접 입력, 선택)</span>
+        <textarea id="tableSum" rows="5" placeholder="자료의 표나 그래프 내용을 네 말로 요약해 넣을 수 있어요."></textarea></label>
+      <button id="btnSelDone" disabled>고르기 마치기</button>
+      <button id="btnReSource" class="secondary">원자료 다시 넣기</button>
+      <p id="selMsg" class="msg"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- 4. 대화 -->
+<section id="s-chat" class="screen hidden">
+  <div class="chatgrid">
+    <aside class="panel" id="matPanel">
+      <h3>고른 자료</h3>
+      <p class="small">문단 번호를 보며 읽어 보세요.</p>
+      <ol id="paraList" class="paras"></ol>
+    </aside>
+    <main class="panel chatpanel">
+      <div id="stageBar" class="stagebar"></div>
+      <div id="chatLog" class="chatlog" aria-live="polite"></div>
+      <div class="composer">
+        <textarea id="answer" rows="4" placeholder="AI의 질문에 대한 네 생각을 써 보자 (Ctrl+Enter로 보내기)" autocomplete="off" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="btnSubmitAll" class="secondary">제출하기</button>
+          <button id="btnSend">보내기</button>
+        </div>
+      </div>
+    </main>
+    <aside class="panel wing" id="wing">
+      <button id="btnWing" class="wingtoggle">도움말 접기</button>
+      <div id="wingBody">
+        <h3>도움말</h3>
+        <div class="helpbox"><h4>지금 단계</h4><p id="hStage"></p></div>
+        <div class="helpbox"><h4>이 질문은</h4><p id="hIntent"></p></div>
+        <div class="helpbox"><h4>자료에서 볼 곳</h4><button id="hPara" class="linkbtn"></button></div>
+        <div class="helpbox hidden" id="hMethodBox"><h4>이 문단 공부 방법</h4><p id="hMethod"></p></div>
+        <div class="helpbox"><h4>이렇게 찾아봐</h4><ul id="hTips"></ul></div>
+        <div class="helpbox"><h4>막힐 때</h4><p id="hState"></p></div>
+        <div class="helpbox hidden" id="hCritBox"><h4>평가 기준</h4><ol id="hCrit"></ol></div>
+        <details class="helpbox"><summary>자료 전체 공부 방법</summary><ul id="hGuides"></ul></details>
+        <details class="helpbox"><summary>수행평가 문항</summary><div id="hTask"></div></details>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 5. 차시 마침 -->
+<section id="s-locked" class="screen card narrow hidden">
+  <h2 id="lockTitle">이번 차시를 마쳤어요</h2>
+  <p id="lockMsg"></p>
+  <p class="small">다음 차시에 이 사이트에서 학번, 이름, 새 차시 코드를 넣으면 이어서 할 수 있어요. 이제 창을 닫아도 괜찮아요.</p>
+  <details class="teacher">
+    <summary>선생님 메뉴</summary>
+    <label>교사 코드 <input id="tcode2" type="password" autocomplete="off"></label>
+    <button id="btnReopen">이번 차시 다시 열기</button>
+    <p id="reopenMsg" class="msg"></p>
+  </details>
+</section>
+
+<!-- 6. 제출 완료 -->
+<section id="s-done" class="screen card narrow hidden">
+  <h2>제출되었어요</h2>
+  <p id="doneMsg"></p>
+  <p id="doneNet" class="msg"></p>
+  <button id="btnRetrySend" class="hidden">다시 보내기</button>
+</section>
+
+<!-- 7. 재응시 차단 / 교사 구제 -->
+<section id="s-blocked" class="screen card narrow hidden">
+  <h2>이미 제출했어요</h2>
+  <p>한 번 제출하면 다시 들어올 수 없어요. 문제가 있으면 선생님께 말씀드리세요.</p>
+  <details class="teacher">
+    <summary>선생님 메뉴</summary>
+    <label>교사 코드 <input id="tcode" type="password" autocomplete="off"></label>
+    <button id="btnRescue">구제하기 (하던 대화에 이어서)</button>
+    <p id="rescueMsg" class="msg"></p>
+  </details>
+</section>
+
+<!-- 문단 고치기 -->
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modalbox wide">
+    <h2>문단 고치기</h2>
+    <p class="small">틀린 글자를 고치거나, 빈 줄을 넣어 문단을 나눌 수 있어요. 직접 타이핑만 할 수 있어요.</p>
+    <textarea id="editText" rows="10"></textarea>
+    <div class="row"><button id="btnEditCancel" class="secondary">취소</button><button id="btnEditSave">저장</button></div>
+  </div>
+</div>
+
+<!-- 알림/확인 -->
+<div id="warnModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modalbox">
+    <h2 id="warnTitle">화면을 벗어났어요</h2>
+    <p id="warnText"></p>
+    <button id="btnBack">돌아가서 계속하기</button>
+  </div>
+</div>
+<div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modalbox">
+    <h2 id="confirmTitle">제출할까요?</h2>
+    <p id="confirmText">제출하면 다시 들어올 수 없어요.</p>
+    <div class="row"><button id="btnCancel" class="secondary">취소</button><button id="btnConfirm">확인</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
