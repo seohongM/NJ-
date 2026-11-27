@@ -102,12 +102,18 @@ $('btnLogin').onclick = async () => {
     const local = loadLocal(id);
     let res;
     if (ONLINE) res = await api('login', { id, name, code });
+    else if (CFG.TEST_TEACHER && id === CFG.TEST_TEACHER.id && name === CFG.TEST_TEACHER.name && code === CFG.TEST_TEACHER.code) res = { ok: true, teacher: true };
     else {
       const hit = Object.entries(CFG.TEST_PERIOD_CODES).find(([, v]) => v === code);
       res = !hit ? { ok: false, error: '차시 코드가 맞지 않아요.' }
         : { ok: true, period: Number(hit[0]), state: local ? (local.submitted ? 'submitted' : 'inProgress') : 'new' };
     }
     if (!res.ok) { $('loginMsg').textContent = res.error; exitFullscreen(); return; }
+    if (res.teacher) {                               // 교사: 생기부 점검 화면으로
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      sessionStorage.setItem('teacher', JSON.stringify({ id, name, code }));
+      location.href = 'review.html'; return;
+    }
     loginPeriod = res.period;
     $('loginMsg').textContent = '';
     if (local && local.submitted && !local.sent) { A = local; showDone(); return; }

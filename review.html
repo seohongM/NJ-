@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생기부 점검</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reviewpage">
+<header class="topbar">
+  <h1>생기부(세특) 점검</h1>
+  <div class="topinfo"><span id="rvMode" class="pill"></span><button id="rvLogout" class="topbtn">나가기</button></div>
+</header>
+<p id="rvStatus" class="loadstatus">불러오는 중...</p>
+
+<div class="rvwrap">
+  <aside class="rvlist card">
+    <h3>학생</h3>
+    <input id="rvSearch" placeholder="학번으로 찾기" autocomplete="off">
+    <ul id="rvStudents"></ul>
+  </aside>
+
+  <main class="rvmain">
+    <div id="rvEmpty" class="card">왼쪽에서 학생을 고르세요.</div>
+    <div id="rvBody" class="hidden">
+      <div class="card rvhead">
+        <div><b id="rvId"></b> <span id="rvScore" class="small"></span></div>
+        <div class="small" id="rvCheck"></div>
+        <div class="legend small">같은 색 = 그 문장의 근거가 된 결과지 부분 · 문장에 마우스를 올리거나 누르면 연결선과 근거가 강조됩니다 · <span class="nolink-dot"></span> 근거 없는 문장</div>
+      </div>
+      <div class="rvgrid" id="rvGrid">
+        <section class="card rvcol" id="rvLeft">
+          <h3>학생 결과지 <span id="rvSource" class="small"></span></h3>
+          <div id="rvSegs"></div>
+        </section>
+        <section class="card rvcol" id="rvRight">
+          <h3>세특 <span id="rvWhich" class="small"></span></h3>
+          <div id="rvSents"></div>
+          <div class="row left"><button id="rvAdd" class="secondary">+ 문장 추가</button></div>
+          <div class="rvfoot">
+            <p class="bignum"><span id="rvBytes">0</span> / 1500 바이트</p>
+            <label class="check"><input type="checkbox" id="rvConfirm"> 선생님 확정</label>
+            <div class="row"><button id="rvRevert" class="secondary">초안으로 되돌리기</button><button id="rvSave">시트에 저장</button></div>
+            <p id="rvMsg" class="msg"></p>
+          </div>
+          <details class="helpbox"><summary>세특 전체 글로 보기</summary><p id="rvFull" class="fulltext"></p></details>
+          <details class="helpbox"><summary>채점 근거 (요소별 인정 여부)</summary><table class="tbl" id="rvEvid"></table></details>
+        </section>
+        <svg id="rvLines" class="rvlines"></svg>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="review.js"></script>
+</body>
+</html>
